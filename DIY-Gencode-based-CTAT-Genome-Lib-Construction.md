@@ -74,6 +74,29 @@ We do this as follows, separately for each IG locus:
 
 >Note, in the above concatenation, we use the reference annotations having the readthru transcripts removed.
 
+## Building the CTAT Genome Library
 
+Now that we have the genome and reference annotations refined, we can build the CTAT Genome library.  This step involves building a STAR index, determining regions of sequence similarity between reference transcripts, and computing positions of conserved domains within annotated protein sequences.
+
+For domain annotation, we require Pfam.  Pull down the current version of the Pfam database and prepare it for searches.
+
+    ## download Pfam
+    %  wget ftp://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.hmm.gz
+
+    ## uncompress it
+    %  gunzip Pfam-A.hmm.gz 
+
+    ## prepare it for HMM searches
+    %  hmmpress Pfam-A.hmm
+
+
+Now that Pfam database is ready, we can run the CTAT build process like so:
+
+    % ~/GITHUB/CTAT_GENOME_LIB_BUILDER/ctat-genome-lib-builder/prep_genome_lib.pl \
+         --genome_fa GRCh37.p13.genome.chr_only.fa \
+         --gtf ref_annot.gtf \
+         --pfam_db Pfam-A.hmm \
+         --CPU 10 \
+           2>&1 | tee build.log 
 
 

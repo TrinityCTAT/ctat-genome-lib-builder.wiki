@@ -41,7 +41,7 @@ We do this as follows, separately for each IG locus:
          egrep ^chr14  > IGH_locus.gtf
 
      ## make IGH super-locus
-     % CTAT_GENOME_LIB_BUILDER/util/make_super_locus.pl \
+     % ${CTAT_GENOME_LIB_BUILDER}/util/make_super_locus.pl \
          IGH_locus.gtf IGH@ IGH.g@ IGH.t@ > IGH.superlocus.gtf
 
      ## add reverse complement

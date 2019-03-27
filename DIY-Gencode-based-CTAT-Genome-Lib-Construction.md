@@ -27,7 +27,7 @@ Readthru transcripts in the annotation can confound fusion identification, and i
     % ${CTAT_GENOME_LIB_BUILDER}/util/remove_long_intron_readthru_transcripts.pl \
          gencode.v19.annotation.gtf 100000 > gencode.annotation.no_readthrus.gtf
 
-## Create IGH and IGL super-loci
+## Create IGH and IGL super-loci (for Human data)
 
 IGH and IGL fusions are often messy, and unlike other fusions that may involve generating fusion transcripts with spliced exons from different genes, IGH fusions often involve repositioning part of a gene near an IG enhancer element. To facilitate the identification of these fusions, we create 'super loci', effectively creating a 'fake' transcript that covers all IGH or IGL exonic regions, and include it in both sense and antisense directions.
 

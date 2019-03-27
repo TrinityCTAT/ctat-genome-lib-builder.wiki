@@ -15,7 +15,29 @@ The genome may come with unanchored scaffolds or haplotype representations.  To 
 
 The following script will extract just those sequences with the 'chr' designation:
 
-    CTAT_GENOME_LIB_BUILDER/ctat-genome-lib-builder/util/restrict_genome_to_chr_entries.pl GRCh37.p13.genome.fa  > GRCh37.p13.genome.chr_only.fa
+    % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/restrict_genome_to_chr_entries.pl \
+        GRCh37.p13.genome.fa  > GRCh37.p13.genome.chr_only.fa
 
+## Remove likely readthru transcripts from the reference annotation
 
+Readthru transcripts in the annotation can confound fusion identification, and it simplifies analysis if you remove them, retaining the non-fused counterparts.
 
+    % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/remove_long_intron_readthru_transcripts.pl \
+         gencode.v19.annotation.gtf 100000 > gencode.v19.annotation.no_readthrus.gtf
+
+## Create IGH and IGL super-loci
+
+IGH and IGL fusions are often messy, and unlike other fusions that may involve generating fusion transcripts with spliced exons from different genes, IGH fusions often involve repositioning part of a gene near an IG enhancer element. To facilitate the identification of these fusions, we create 'super loci', effectively creating a 'fake' transcript that covers all IGH or IGL exonic regions, and include it in both sense and antisense directions.
+
+We do this as follows, separately for each IG locus:
+
+### Create IGH super-locus
+
+     % cat gencode.v19.annotation.no_readthrus.gtf  | \
+         egrep 'IG_V_gene|IG_C_gene|IG_D_gene|IG_J_gene' | \
+         egrep ^chr14  > IGH_locus.gtf
+
+     % CTAT_GENOME_LIB_BUILDER/ctat-genome-lib-builder/util/make_super_locus.pl \
+         IGH_locus.gtf IGH@ IGH.g@ IGH.t@ > IGH.superlocus.gtf
+
+### Create IGL super-locus

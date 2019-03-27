@@ -99,4 +99,6 @@ Now that Pfam database is ready, we can run the CTAT build process like so:
          --CPU 10 \
            2>&1 | tee build.log 
 
+## Incorporate the fusion annotation library
 
+TBD

@@ -94,7 +94,7 @@ For domain annotation, we require Pfam.  Pull down the current version of the Pf
 
 Now that Pfam database is ready, we can run the CTAT build process like so:
 
-    % ~/GITHUB/CTAT_GENOME_LIB_BUILDER/prep_genome_lib.pl \
+    % ${CTAT_GENOME_LIB_BUILDER}/prep_genome_lib.pl \
          --genome_fa GRCh37.p13.genome.chr_only.fa \
          --gtf ref_annot.gtf \
          --pfam_db Pfam-A.hmm \

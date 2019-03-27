@@ -33,7 +33,7 @@ If you download a 'data source' build, then you need to execute the genome lib b
 Once the build is complete, you then refer to the above resource directory (specifically, the ctat_genome_lib_buld_dir/ subdirectory) via the '--genome_lib_dir' parameter of the CTAT utility to be executed, or set the path to an environmental variable 'CTAT_GENOME_LIB' to be conveniently auto-recognized among CTAT tools (where indicated as available).
 
 ## Building a Custom Genome Resource Library for Fusion Detection
->If you want to build a resource data set for another genome or different corresponding reference annotation set, see our documentation on [Building a Custom FusionFilter Dataset](Building-a-Custom-FusionFilter-Dataset).
+>If you want to build a resource data set for another genome or different corresponding reference annotation set, see our documentation on [Building a Custom CTAT Genome Lib](Building-a-Custom-CTAT-Genome-Lib).
 
 ## User support
 

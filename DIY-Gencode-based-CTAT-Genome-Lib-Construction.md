@@ -18,14 +18,14 @@ The following script will extract just those sequences with the 'chr' designatio
 >below, we assert that the variable ${CTAT_GENOME_LIB_BUILDER} corresponds to the path to the base directory of the ctat-genome-lib-builder code.
 
     % ${CTAT_GENOME_LIB_BUILDER}/util/restrict_genome_to_chr_entries.pl \
-        GRCh37.p13.genome.fa  > GRCh37.p13.genome.chr_only.fa
+        GRCh37.p13.genome.fa  > genome.chr_only.fa
 
 ## Remove likely readthru transcripts from the reference annotation
 
 Readthru transcripts in the annotation can confound fusion identification, and it simplifies analysis if you remove them, retaining the non-fused counterparts.
 
     % ${CTAT_GENOME_LIB_BUILDER}/util/remove_long_intron_readthru_transcripts.pl \
-         gencode.v19.annotation.gtf 100000 > gencode.v19.annotation.no_readthrus.gtf
+         gencode.v19.annotation.gtf 100000 > gencode.annotation.no_readthrus.gtf
 
 ## Create IGH and IGL super-loci
 
@@ -36,7 +36,7 @@ We do this as follows, separately for each IG locus:
 ### Create IGH super-locus for both strands
 
      ## extract the exon features for IGH
-     % cat gencode.v19.annotation.no_readthrus.gtf  | \
+     % cat gencode.annotation.no_readthrus.gtf  | \
          egrep 'IG_V_gene|IG_C_gene|IG_D_gene|IG_J_gene' | \
          egrep ^chr14  > IGH_locus.gtf
 
@@ -53,7 +53,7 @@ We do this as follows, separately for each IG locus:
 ### Create IGL super-locus
 
     ## extract the exon features for IGL
-    % cat gencode.v19.annotation.no_readthrus.gtf | \
+    % cat gencode.annotation.no_readthrus.gtf | \
           egrep 'IG_V_gene|IG_C_gene|IG_D_gene|IG_J_gene' | \
           egrep ^chr22 > IGL_locus.gtf
 
@@ -69,7 +69,7 @@ We do this as follows, separately for each IG locus:
 
 ## Merge IG superloci with reference annotations:
 
-    % cat gencode.v19.annotation.no_readthrus.gtf \
+    % cat gencode.annotation.no_readthrus.gtf \
           IGH.superlocus.gtf IGH.superlocus.revcomp.gtf \
           IGL.superlocus.gtf IGL.superlocus.revcomp.gtf \
           > ref_annot.gtf
@@ -95,7 +95,7 @@ For domain annotation, we require Pfam.  Pull down the current version of the Pf
 Now that Pfam database is ready, we can run the CTAT build process like so:
 
     % ${CTAT_GENOME_LIB_BUILDER}/prep_genome_lib.pl \
-         --genome_fa GRCh37.p13.genome.chr_only.fa \
+         --genome_fa genome.chr_only.fa \
          --gtf ref_annot.gtf \
          --pfam_db Pfam-A.hmm \
          --CPU 10 \

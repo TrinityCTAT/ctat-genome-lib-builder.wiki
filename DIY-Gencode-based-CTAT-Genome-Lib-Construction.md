@@ -62,7 +62,7 @@ We do this as follows, separately for each IG locus:
     ## add reverse complement
     % cat IGL.superlocus.gtf  | \
         perl -lane 's/IGL/IGL-/g; print;' | \
-        perl -lane '@x = split(/\t/); $x[6] = "+"; print join("\t", @x);' \
+        perl -lane '@x = split(/\t/); $x[6] = "-"; print join("\t", @x);' \
         >  IGL.superlocus.revcomp.gtf 
 
 ## Merge IG superloci with reference annotations:

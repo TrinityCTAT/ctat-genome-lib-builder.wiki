@@ -64,3 +64,16 @@ We do this as follows, separately for each IG locus:
         perl -lane 's/IGL/IGL-/g; print;' | \
         perl -lane '@x = split(/\t/); $x[6] = "+"; print join("\t", @x);' \
         >  IGL.superlocus.revcomp.gtf 
+
+## Merge IG superloci with reference annotations:
+
+    % cat gencode.v19.annotation.no_readthrus.gtf \
+          IGH.superlocus.revcomp.gtf \
+          IGL.superlocus.revcomp.gtf \
+          > ref_annot.gtf
+
+>Note, in the above concatenation, we use the reference annotations having the readthru transcripts removed.
+
+
+
+

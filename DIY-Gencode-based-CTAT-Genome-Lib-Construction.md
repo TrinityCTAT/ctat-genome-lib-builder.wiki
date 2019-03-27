@@ -17,14 +17,14 @@ The following script will extract just those sequences with the 'chr' designatio
 
 >below, we assert that the variable ${CTAT_GENOME_LIB_BUILDER} corresponds to the path to the base directory of the ctat-genome-lib-builder code.
 
-    % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/restrict_genome_to_chr_entries.pl \
+    % ${CTAT_GENOME_LIB_BUILDER}/util/restrict_genome_to_chr_entries.pl \
         GRCh37.p13.genome.fa  > GRCh37.p13.genome.chr_only.fa
 
 ## Remove likely readthru transcripts from the reference annotation
 
 Readthru transcripts in the annotation can confound fusion identification, and it simplifies analysis if you remove them, retaining the non-fused counterparts.
 
-    % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/remove_long_intron_readthru_transcripts.pl \
+    % ${CTAT_GENOME_LIB_BUILDER}/util/remove_long_intron_readthru_transcripts.pl \
          gencode.v19.annotation.gtf 100000 > gencode.v19.annotation.no_readthrus.gtf
 
 ## Create IGH and IGL super-loci
@@ -41,7 +41,7 @@ We do this as follows, separately for each IG locus:
          egrep ^chr14  > IGH_locus.gtf
 
      ## make IGH super-locus
-     % CTAT_GENOME_LIB_BUILDER/ctat-genome-lib-builder/util/make_super_locus.pl \
+     % CTAT_GENOME_LIB_BUILDER/util/make_super_locus.pl \
          IGH_locus.gtf IGH@ IGH.g@ IGH.t@ > IGH.superlocus.gtf
 
      ## add reverse complement
@@ -58,7 +58,7 @@ We do this as follows, separately for each IG locus:
           egrep ^chr22 > IGL_locus.gtf
 
     ## make IGL super-locus
-    % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/make_super_locus.pl \
+    % ${CTAT_GENOME_LIB_BUILDER}/util/make_super_locus.pl \
           IGL_locus.gtf IGL@ IGL.g@ IGL.t@ > IGL.superlocus.gtf
 
     ## add reverse complement
@@ -94,7 +94,7 @@ For domain annotation, we require Pfam.  Pull down the current version of the Pf
 
 Now that Pfam database is ready, we can run the CTAT build process like so:
 
-    % ~/GITHUB/CTAT_GENOME_LIB_BUILDER/ctat-genome-lib-builder/prep_genome_lib.pl \
+    % ~/GITHUB/CTAT_GENOME_LIB_BUILDER/prep_genome_lib.pl \
          --genome_fa GRCh37.p13.genome.chr_only.fa \
          --gtf ref_annot.gtf \
          --pfam_db Pfam-A.hmm \

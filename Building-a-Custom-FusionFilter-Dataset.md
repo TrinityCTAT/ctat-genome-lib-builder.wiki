@@ -21,7 +21,7 @@ After having the above tools and database installed, the steps to build a CTAT g
 
 2.  Run the CTAT genome builder like so:
 
-    ${FUSION_FILTER_HOME}/prep_genome_lib.pl \
+    ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
           --genome_fa genome.fa \
           --gtf transcripts.gtf \
           --pfam_db /path/to/Pfam-A.hmm \

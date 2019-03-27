@@ -43,10 +43,24 @@ We do this as follows, separately for each IG locus:
          IGH_locus.gtf IGH@ IGH.g@ IGH.t@ > IGH.superlocus.gtf
 
      ## add reverse complement
-     % cat IGH.superlocus.gtf | perl -lane 's/IGH/IGH-/g; print;'  | \
-            perl -lane '@x = split(/\t/); $x[6] = "+"; print join("\t", @x);' | \
+     % cat IGH.superlocus.gtf | \
+            perl -lane 's/IGH/IGH-/g; print;'  | \
+            perl -lane '@x = split(/\t/); $x[6] = "+"; print join("\t", @x);' \
             >  IGH.superlocus.revcomp.gtf
 
 ### Create IGL super-locus
 
-    % 
+    ## extract the exon features for IGL
+    % cat gencode.v19.annotation.no_readthrus.gtf | \
+          egrep 'IG_V_gene|IG_C_gene|IG_D_gene|IG_J_gene' | \
+          egrep ^chr22 > IGL_locus.gtf
+
+    ## make IGL super-locus
+    % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/make_super_locus.pl \
+          IGL_locus.gtf IGL@ IGL.g@ IGL.t@ > IGL.superlocus.gtf
+
+    ## add reverse complement
+    % cat IGL.superlocus.gtf  | \
+        perl -lane 's/IGL/IGL-/g; print;' | \
+        perl -lane '@x = split(/\t/); $x[6] = "+"; print join("\t", @x);' \
+        >  IGL.superlocus.revcomp.gtf 

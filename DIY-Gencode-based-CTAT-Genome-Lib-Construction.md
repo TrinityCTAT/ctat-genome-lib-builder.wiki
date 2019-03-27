@@ -15,6 +15,8 @@ The genome may come with unanchored scaffolds or haplotype representations.  To 
 
 The following script will extract just those sequences with the 'chr' designation:
 
+>below, we assert that the variable ${CTAT_GENOME_LIB_BUILDER} corresponds to the path to the base directory of the ctat-genome-lib-builder code.
+
     % ${CTAT_GENOME_LIB_BUILDER}/ctat-genome-lib-builder/util/restrict_genome_to_chr_entries.pl \
         GRCh37.p13.genome.fa  > GRCh37.p13.genome.chr_only.fa
 
@@ -31,7 +33,7 @@ IGH and IGL fusions are often messy, and unlike other fusions that may involve g
 
 We do this as follows, separately for each IG locus:
 
-### Create IGH super-locus
+### Create IGH super-locus for both strands
 
      ## extract the exon features for IGH
      % cat gencode.v19.annotation.no_readthrus.gtf  | \
@@ -68,8 +70,8 @@ We do this as follows, separately for each IG locus:
 ## Merge IG superloci with reference annotations:
 
     % cat gencode.v19.annotation.no_readthrus.gtf \
-          IGH.superlocus.revcomp.gtf \
-          IGL.superlocus.revcomp.gtf \
+          IGH.superlocus.gtf IGH.superlocus.revcomp.gtf \
+          IGL.superlocus.gtf IGL.superlocus.revcomp.gtf \
           > ref_annot.gtf
 
 >Note, in the above concatenation, we use the reference annotations having the readthru transcripts removed.

@@ -92,6 +92,8 @@ If you'd like to build a new Gencode-based CTAT genome library, for example, bec
 
 ```
 
+>For Human, grab the AnnotFilterRule.pm and the CTAT_HumanFusionLib.dat.gz files from the most current [CTAT source lib](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).  They're identical in the GRCh37 or 38, so take from either.
+
 ### DIY other than human or mouse...
 
 If you're building a database that is not for human nor mouse, then provide the full [Dfam.hmm](https://dfam.org/releases/current/families/Dfam.hmm.gz) datatabase file as the parameter to --dfam_db.  Other than this, it looks like the mouse build:

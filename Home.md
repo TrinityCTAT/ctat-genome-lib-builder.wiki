@@ -21,23 +21,31 @@ If you download a 'data source' build, then you need to execute the genome lib b
 
      %  cd CTAT_resource_lib/
 
+
+     ## For Human:
      %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
                          --genome_fa ref_genome.fa \
                          --gtf ref_annot.gtf \
                          --fusion_annot_lib CTAT_HumanFusionLib.dat.gz \
                          --annot_filter_rule AnnotFilterRule.pm \
                          --pfam_db current \
-                         --dfam_db [human|mouse]
+                         --dfam_db human \
+                         --human_gencode_filter 
+
+     ## For Mouse:
+     %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
+                         --genome_fa ref_genome.fa \
+                         --gtf ref_annot.gtf \
+                         --pfam_db current \
+                         --dfam_db mouse
 
 >If you're building a human CTAT genome lib, include the '--human_gencode_filter' parameter, which will construct and incorporate immunoglobulin super-loci to facilitate identification of IGH and IGL fusions. Also, be sure to indicate --dfam_db human .
 
->If you're building a database that is not for human nor mouse, then provide the full [Dfam.hmm](https://dfam.org/releases/current/families/Dfam.hmm.gz) datatabase file as the parameter to --dfam_db.
- 
 Once the build is complete, you then refer to the above resource directory (specifically, the ctat_genome_lib_buld_dir/ subdirectory) via the '--genome_lib_dir' parameter of the CTAT utility to be executed, or set the path to an environmental variable 'CTAT_GENOME_LIB' to be conveniently auto-recognized among CTAT tools (where indicated as available).
 
 Note, the above builder has a number of additional software requirements including blast, hmmer, among others.  Using our [Docker](https://github.com/STAR-Fusion/STAR-Fusion/wiki#Docker) or [Singularity](https://github.com/STAR-Fusion/STAR-Fusion/wiki#Singularity) images for doing this step is easiest and preferred if you're planning to go this route.  For example, **if you have Singularity installed**, you can leverage the singularity image we provide on our release downloads page and run like so:
 
-    
+    # For Human
     % singularity exec -e star-fusion.simg \
        /usr/local/src/STAR-Fusion/ctat-genome-lib-builder/prep_genome_lib.pl \
           --genome_fa genome.primary.fa \
@@ -45,15 +53,59 @@ Note, the above builder has a number of additional software requirements includi
           --fusion_annot_lib fusion_lib.*.dat.gz \
           --annot_filter_rule AnnotFilterRule.pm \
           --pfam_db current \
-          --dfam_db [human|mouse] \
-          --human_gencode_filter # include only if human data
+          --dfam_db human \
+          --human_gencode_filter 
+
+    # For Mouse
+    % singularity exec -e star-fusion.simg \
+       /usr/local/src/STAR-Fusion/ctat-genome-lib-builder/prep_genome_lib.pl \
+          --genome_fa genome.primary.fa \
+          --gtf gencode.*.annotation.gtf \
+          --pfam_db current \
+          --dfam_db mouse 
+
 
 
 ## Building a Custom Genome Resource Library for Fusion Detection
 
-If you'd like to build a new Gencode-based CTAT genome library, for example, because a new genome annotation set is available or you for whatever reason need to use an older annotation set, you can do so by following our [DIY Gencode-based CTAT Genome Lib Construction](DIY-Gencode-based-CTAT-Genome-Lib-Construction) instructions. This is the process we follow when preparing our source and plug-n-play CTAT genome libraries.
+### DIY human or mouse ctat genome libs
 
-If you want to build a resource data set for another genome (ie. non-human or non-mouse, effectively non-Gencode) or different corresponding reference annotation set, see our documentation on [Building a Custom CTAT Genome Lib](Building-a-Custom-CTAT-Genome-Lib).
+If you'd like to build a new Gencode-based CTAT genome library, for example, because a new genome annotation set is available or you for whatever reason need to use an older annotation set, you can do so by downloading a different Gencode GTF file for human or mouse. You can use the primary genome file that we provide in our [source CTAT genome libs](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/) (not plug-n-play, but source) with your annotation gtf file, and then run the prep script:
+
+```
+ # For Human
+ %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
+                         --genome_fa ref_genome.fa \
+                         --gtf your_new_annotation.gtf \
+                         --fusion_annot_lib CTAT_HumanFusionLib.dat.gz \
+                         --annot_filter_rule AnnotFilterRule.pm \
+                         --pfam_db current \
+                         --dfam_db human \
+                         --human_gencode_filter 
+
+  # For Mouse
+  %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
+                         --genome_fa ref_genome.fa \
+                         --gtf your_new_annotation.gtf \
+                         --pfam_db current \
+                         --dfam_db mouse  
+
+```
+
+### DIY other than human or mouse...
+
+If you're building a database that is not for human nor mouse, then provide the full [Dfam.hmm](https://dfam.org/releases/current/families/Dfam.hmm.gz) datatabase file as the parameter to --dfam_db.  Other than this, it looks like the mouse build:
+
+```
+  ## For targets other than human or mouse:
+  %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
+                         --genome_fa ref_genome.fa \
+                         --gtf your_annotation.gtf \
+                         --pfam_db current \
+                         --dfam_db /path/to/Dfam.hmm  
+
+```
+
 
 ## User support
 

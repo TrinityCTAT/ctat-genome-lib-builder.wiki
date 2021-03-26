@@ -24,8 +24,8 @@ If you download a 'data source' build, then you need to execute the genome lib b
 
      ## For Human:
      %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
-                         --genome_fa ref_genome.fa \
-                         --gtf ref_annot.gtf \
+                         --genome_fa genome.primary.fa \
+                         --gtf gencode.*.annotation.gtf \
                          --fusion_annot_lib CTAT_HumanFusionLib.dat.gz \
                          --annot_filter_rule AnnotFilterRule.pm \
                          --pfam_db current \
@@ -34,10 +34,12 @@ If you download a 'data source' build, then you need to execute the genome lib b
 
      ## For Mouse:
      %  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
-                         --genome_fa ref_genome.fa \
-                         --gtf ref_annot.gtf \
+                         --genome_fa genome.primary.fa \
+                         --gtf gencode.*.annotation.gtf \
                          --pfam_db current \
                          --dfam_db mouse
+
+>note, replace 'genome.primary.fa' with whatever the primary genome assembly is named in this release. It differs depending on the source lib. For GRCh38, it would be 'GRCh38.primary_assembly.genome.fa'.
 
 >If you're building a human CTAT genome lib, include the '--human_gencode_filter' parameter, which will construct and incorporate immunoglobulin super-loci to facilitate identification of IGH and IGL fusions. Also, be sure to indicate --dfam_db human .
 

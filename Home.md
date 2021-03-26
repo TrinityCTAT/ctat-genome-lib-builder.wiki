@@ -110,6 +110,7 @@ If you're building a database that is not for human nor mouse, then provide the 
 
 ```
 
+>Some users have reported problems with using the full Dfam.hmm library.  You might use an organism-specific one instead, choosing one that's a suitably similar enough match to your target organism.
 
 ## User support
 

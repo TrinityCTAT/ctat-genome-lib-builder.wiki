@@ -114,6 +114,20 @@ If you're building a database that is not for human nor mouse, then provide the 
 
 >Some users have reported problems with using the full Dfam.hmm library.  You might use an organism-specific one instead, choosing one that's a suitably similar enough match to your target organism.
 
+## Supplementing an Existing CTAT Genome Lib with Additional Gene Models
+
+If fusions of interest involve exons or isoforms missing from the reference annotation (eg. unannotated exons, tumor-specific isoforms, or gene models from long-read sequencing), you can add these transcript models to an existing CTAT genome lib without rebuilding it. This takes seconds to minutes and is fully reversible, and the original lib can be left untouched by supplementing a linked copy of it instead:
+
+```
+ %  ${ctat-genome-lib-builder-basedir}/util/supplement_ctat_genome_lib.pl \
+                         --genome_lib_dir ctat_genome_lib_build_dir \
+                         --supp_gtf my_isoforms.gtf \
+                         --linked_copy my_supplemented_ctat_genome_lib
+```
+
+See [Supplementing a CTAT Genome Lib with Additional Gene Models](Supplementing-a-CTAT-Genome-Lib-with-Additional-Gene-Models) for details.
+
+
 ## User support
 
 Contact us on our google group <https://groups.google.com/forum/#!forum/trinity_ctat_users>

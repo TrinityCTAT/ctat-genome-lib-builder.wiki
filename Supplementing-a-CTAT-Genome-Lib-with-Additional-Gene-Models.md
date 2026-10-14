@@ -67,7 +67,7 @@ Fusions are reported between genes, so each supplemental transcript is assigned 
 
 1. `gene_id` matching a reference gene_id
 2. `ref_gene_id` (as written by StringTie and similar tools)
-3. the above with version suffixes removed (eg. `ENSG00000131759` matches `ENSG00000131759.16`)
+3. the above with version suffixes removed (eg. `ENSG00000000001` matches `ENSG00000000001.5`), for reference genes on the same chromosome and strand
 4. `gene_name` or `ref_gene_name`, on the same chromosome and strand
 5. exon overlap with a single reference gene on the same strand, only with `--assign_by_overlap`
 
@@ -75,7 +75,9 @@ Assigned transcripts are rewritten to carry the reference gene's gene_id, gene_n
 
 Transcripts that cannot be assigned stop the run with a report of each one, unless `--allow_novel_genes` is given, in which case they are added as new genes (with gene_type `novel_gene`, or as set by `--novel_gene_type`). Genes added by earlier supplements are also valid assignment targets.
 
-A transcript assigned to a gene but not overlapping that gene's span produces a warning; this usually indicates a different genome assembly than the lib's.
+A transcript assigned to a gene (by gene_id or gene_name) whose span it doesn't overlap at all is reported as a problem, and nothing is changed. This usually indicates a different genome assembly than the lib's, or a gene_id or gene_name reused for an unrelated locus. If it is intended, `--allow_nonoverlapping` accepts it and extends the gene's span to include the transcript.
+
+Problems are collected and reported together: each transcript that can't be added, plus any malformed lines (eg. lines without 9 tab-delimited fields, or a transcript_id used under two different gene_ids).
 
 Always start with `--dry_run`: it reports how each transcript was assigned and any problems, and changes nothing.
 
@@ -125,6 +127,15 @@ Each run rebuilds the modified files from the original `.bkup` files plus all su
 This restores every `.bkup` over its modified file and removes the `supplemental/` directory (or keeps it, renamed, with `--keep_supplement_files`). It first verifies each backup against the checksum recorded when it was made, and refuses to change anything if one differs.
 
 For a linked copy, you can simply delete the copy instead.
+
+
+## If a run is interrupted
+
+Supplementing and reverting are safe to interrupt (eg. Ctrl-C, or a job killed by a scheduler):
+
+* An interrupted **supplement** cleans up after itself, and the lib is left unchanged. If it was interrupted in the middle of putting the new files in place, the supplement is recorded, and running the same command again completes it.
+* An interrupted **revert** is completed by running the revert again.
+* Each run holds a lock (`supplemental/.lock`) on the lib. If a run is ended so abruptly that it can't clean up (eg. the machine goes down), the next run reports the lock, along with the host and process that held it. If that process no longer exists, remove the lock directory and run again.
 
 
 ## What gets updated

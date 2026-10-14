@@ -75,6 +75,8 @@ Assigned transcripts are rewritten to carry the reference gene's gene_id, gene_n
 
 Transcripts that cannot be assigned stop the run with a report of each one, unless `--allow_novel_genes` is given, in which case they are added as new genes (with gene_type `novel_gene`, or as set by `--novel_gene_type`). Genes added by earlier supplements are also valid assignment targets.
 
+Fusions are reported by gene name where the gene has one. A novel gene, like any gene without a `gene_name`, is reported by its gene_id (eg. `STRG.123--GENE_B`), so give novel genes a gene_id you'll recognize.
+
 A transcript assigned to a gene (by gene_id or gene_name) whose span it doesn't overlap at all is reported as a problem, and nothing is changed. This usually indicates a different genome assembly than the lib's, or a gene_id or gene_name reused for an unrelated locus. If it is intended, `--allow_nonoverlapping` accepts it and extends the gene's span to include the transcript.
 
 Problems are collected and reported together: each transcript that can't be added, plus any malformed lines (eg. lines without 9 tab-delimited fields, or a transcript_id used under two different gene_ids).
@@ -112,7 +114,7 @@ The `.bkup` backups of an in-place supplement are also made as hard links where 
 
 ## Adding more supplements
 
-You can supplement a lib more than once. Each run must use a different `--label` (by default, the GTF file name), and transcript_ids must be unique across all supplements.
+You can supplement a lib more than once. Each supplement has a label, set with `--label` (by default, the GTF file name). The label names the supplement's files under `supplemental/` and its entry in `supplemental/manifest.json`, and it keeps the same supplement from being added twice: each run must use a different label, and transcript_ids must be unique across all supplements.
 
 Each run rebuilds the modified files from the original `.bkup` files plus all supplements added so far, so supplements never stack up duplicate records.
 
@@ -124,7 +126,9 @@ Each run rebuilds the modified files from the original `.bkup` files plus all su
           --genome_lib_dir /path/to/ctat_genome_lib_build_dir
 ```
 
-This restores every `.bkup` over its modified file and removes the `supplemental/` directory (or keeps it, renamed, with `--keep_supplement_files`). It first verifies each backup against the checksum recorded when it was made, and refuses to change anything if one differs.
+This restores every `.bkup` over its modified file and removes the `supplemental/` directory (or keeps it, renamed, with `--keep_supplement_files`). It first verifies each backup against the checksum recorded when it was made, and refuses to change anything if one differs (`--force` restores the backups anyway).
+
+Reverting removes all supplements at once. To keep some of them, revert and then add those again.
 
 For a linked copy, you can simply delete the copy instead.
 

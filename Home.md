@@ -43,6 +43,8 @@ If you download a 'data source' build, then you need to execute the genome lib b
 
 >If you're building a human CTAT genome lib, include the '--human_gencode_filter' parameter, which will construct and incorporate immunoglobulin super-loci to facilitate identification of IGH and IGL fusions. Also, be sure to indicate --dfam_db human .
 
+>For a GRCh38 build, '--human_gencode_filter' also adds a small set of [curated supplemental transcript models](Supplementing-a-CTAT-Genome-Lib-with-Additional-Gene-Models#curated-supplements-in-human-grch38-libs). The build is recognized as GRCh38 from the genome file name (eg. 'GRCh38.primary_assembly.genome.fa'); if your genome file is named otherwise, add '--genome_build GRCh38'.
+
 >A list of [modifications to the human reference annotation and genome sequence](human_customized_genome_lib) for use with STAR-Fusion are provided.
 
 Once the build is complete, you then refer to the above resource directory (specifically, the ctat_genome_lib_buld_dir/ subdirectory) via the '--genome_lib_dir' parameter of the CTAT utility to be executed, or set the path to an environmental variable 'CTAT_GENOME_LIB' to be conveniently auto-recognized among CTAT tools (where indicated as available).

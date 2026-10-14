@@ -10,6 +10,9 @@ The utilities are included with ctat-genome-lib-builder:
 * `util/revert_ctat_genome_lib_supplement.pl` - restores the lib to its original state
 
 
+If you are **building** a CTAT genome lib, you can instead include the additional transcript models in the build, so that all of the lib's resources include them (see [Including supplemental gene models in a lib build](#including-supplemental-gene-models-in-a-lib-build) below).
+
+
 ## Quick start
 
 Preview how your transcripts will be assigned to genes, without changing anything:
@@ -157,6 +160,29 @@ Supplementing and reverting are safe to interrupt (eg. Ctrl-C, or a job killed b
 
 * Splice junctions of the supplemental transcripts are not in the STAR index's junction database. STAR still detects unannotated splice junctions during alignment, so this is usually not limiting for fusion detection.
 * Supplemental transcripts with novel sequence (eg. novel genes) are not included in the homology checks that filter likely false-positive fusions between similar genes.
+
+
+## Including supplemental gene models in a lib build
+
+When building a CTAT genome lib with `prep_genome_lib.pl`, give the supplemental GTF with `--supp_gtf` (more than one can be given):
+
+```
+%  ${ctat-genome-lib-builder-basedir}/prep_genome_lib.pl \
+          --genome_fa ref_genome.fa \
+          --gtf your_annotation.gtf \
+          --supp_gtf my_isoforms.gtf \
+          ...
+```
+
+The supplemental transcripts are assigned to genes of the `--gtf` annotation exactly as described above, and added to it before anything else is built. So, unlike supplementing a lib that's already built, **all** of the lib's resources include them: their splice junctions are in the STAR index, and their sequences are included in the homology (blast) and Pfam data. Transcripts that can't be assigned to a gene stop the build, as do transcripts that don't overlap the gene they're assigned to (eg. coordinates from a different genome build).
+
+In the lib's `ref_annot.gtf` the supplemental records have source `SUPPLEMENTAL`, and the supplements included are listed in `ref_annot.build_supplements.tsv`. They are part of the lib as built: the lib isn't reported as supplemented, and `revert_ctat_genome_lib_supplement.pl` doesn't remove them. You can still supplement the lib afterwards as described above.
+
+### Curated supplements in human GRCh38 libs
+
+The builder includes a small set of curated supplemental transcript models for GRCh38 (`resources/GRCh38.ctat_curated_supplements.gtf`, source `CTAT_CURATED` in `ref_annot.gtf`). These are added automatically when building a GRCh38 lib with `--human_gencode_filter`, unless `--no_curated_supplements` is given.
+
+A build is treated as GRCh38 if the genome file name includes `GRCh38` (as for the genome provided in the CTAT source libs), or if `--genome_build GRCh38` is given. The build log reports which genome build it concluded and whether the curated supplements were added.
 
 
 ## Requirements

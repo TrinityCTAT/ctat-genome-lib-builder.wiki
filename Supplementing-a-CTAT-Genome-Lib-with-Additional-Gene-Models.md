@@ -79,7 +79,7 @@ A transcript assigned to a gene (by gene_id or gene_name) whose span it doesn't 
 
 Problems are collected and reported together: each transcript that can't be added, plus any malformed lines (eg. lines without 9 tab-delimited fields, or a transcript_id used under two different gene_ids).
 
-Always start with `--dry_run`: it reports how each transcript was assigned and any problems, and changes nothing.
+Always start with `--dry_run`: it reports how each transcript was assigned and any problems, and changes nothing. Add `--dry_run_out <file>` to also get the supplement as it would be added to the lib, with the gene assignments applied.
 
 
 ## In place, or a linked copy?
@@ -133,7 +133,7 @@ For a linked copy, you can simply delete the copy instead.
 
 Supplementing and reverting are safe to interrupt (eg. Ctrl-C, or a job killed by a scheduler):
 
-* An interrupted **supplement** cleans up after itself, and the lib is left unchanged. If it was interrupted in the middle of putting the new files in place, the supplement is recorded, and running the same command again completes it.
+* An interrupted **supplement** cleans up after itself, and the lib's files are left unchanged (backups of them may already have been made and recorded; a revert clears these). If it was interrupted in the middle of putting the new files in place, the supplement is recorded, and running the same command again completes it.
 * An interrupted **revert** is completed by running the revert again.
 * Each run holds a lock (`supplemental/.lock`) on the lib. If a run is ended so abruptly that it can't clean up (eg. the machine goes down), the next run reports the lock, along with the host and process that held it. If that process no longer exists, remove the lock directory and run again.
 

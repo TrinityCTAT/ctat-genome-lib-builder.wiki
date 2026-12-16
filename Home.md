@@ -130,6 +130,11 @@ If fusions of interest involve exons or isoforms missing from the reference anno
 See [Supplementing a CTAT Genome Lib with Additional Gene Models](Supplementing-a-CTAT-Genome-Lib-with-Additional-Gene-Models) for details.
 
 
+## Upgrading an Installed CTAT Genome Lib, and Adding Supplements
+
+`util/ctat_genome_lib_manager.py` upgrades the fusion annotation lib of an installed genome lib to the latest release, and installs the supplements used by ctat-mutations-DV (`install-mutation-lib`) and CTAT-VirusIntegrationFinder (`install-vif-lib`). See [Upgrading and Supplementing an Installed CTAT Genome Lib](Upgrading-and-Supplementing-an-Installed-CTAT-Genome-Lib).
+
+
 ## User support
 
 Contact us on our google group <https://groups.google.com/forum/#!forum/trinity_ctat_users>

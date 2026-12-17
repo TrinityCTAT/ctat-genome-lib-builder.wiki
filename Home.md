@@ -98,7 +98,7 @@ If you'd like to build a new Gencode-based CTAT genome library, for example, bec
 
 ```
 
->For Human, grab the AnnotFilterRule.pm and the CTAT_HumanFusionLib.dat.gz files from the most current [CTAT source lib](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/).  They're identical in the GRCh37 or 38, so take from either.
+>For Human, grab the AnnotFilterRule.pm and the CTAT_HumanFusionLib.dat.gz files from the latest [fusion annotation lib release](https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/FUSION_ANNOT_LIB/) (the same files are in the current GRCh38 CTAT source lib).
 
 ### DIY other than human or mouse...
 

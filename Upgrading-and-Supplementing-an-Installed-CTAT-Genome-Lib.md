@@ -9,7 +9,7 @@
 | `install-mutation-lib` | installs the CTAT mutation lib supplement (`ctat_mutation_lib/`) used by [ctat-mutations-DV](https://github.com/MethodsDev/ctat-mutations-DV) | the ctat-mutations-DV image |
 | `install-vif-lib` | installs the virus database and builds the combined human+virus STAR index (`VIF/`) used by [CTAT-VirusIntegrationFinder](https://github.com/TrinityCTAT/CTAT-VirusIntegrationFinder/wiki) | the CTAT-VirusIntegrationFinder image |
 
-The ctat-genome-lib-builder is included with STAR-Fusion and ctat-mutations-DV (and their Docker and Singularity images). In the STAR-Fusion image (from the release after v1.15.1) the utility is at `/usr/local/src/STAR-Fusion/ctat-genome-lib-builder/util/ctat_genome_lib_manager.py`. It needs only python3 and the tools of the step being run, so it can also be run from a plain checkout of this repository.
+The ctat-genome-lib-builder is included with STAR-Fusion and ctat-mutations-DV (and their Docker and Singularity images). In the STAR-Fusion image (v1.15.2 and later) the utility is at `/usr/local/src/STAR-Fusion/ctat-genome-lib-builder/util/ctat_genome_lib_manager.py`. It needs only python3 and the tools of the step being run, so it can also be run from a plain checkout of this repository.
 
 Releases are listed in the CTAT resource catalog, <https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/ctat_resource_catalog.json>. Every download is checked against the checksum in the catalog.
 
